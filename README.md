@@ -26,8 +26,8 @@ Source files:
 - `ext*.js`: feature modules, in load order
 - `ext.css`: styles
 
-## Status
-Online multiplayer currently depends on claude.ai rooms and needs a peer-to-peer replacement before it works on other hosts.
+## Online play
+Online rooms use claude.ai rooms when the game runs inside claude.ai. On any other site (GitHub Pages and so on) they use free peer-to-peer connections through [Trystero](https://github.com/dmotz/trystero) with public BitTorrent trackers, so no server is needed. The Trystero bundle lives in `vendor/trystero-torrent.min.js` and `build.py` inlines it into `index.html`. The adapter is `ext38.js`.
 
 ## Credits
 Made by Denzell Games. Built with [Three.js](https://threejs.org).

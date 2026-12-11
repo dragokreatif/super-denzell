@@ -189,9 +189,10 @@ css=open(D+'/ext.css',encoding='utf8').read()
 rep('</style>',css+'\n</style>')
 
 # ---- JS ----
-js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37))
+js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38))
 js+="document.body.classList.toggle('touchui',isTouch);\n"
 rep("$('#loading').remove();\nstate='title';",js+"$('#loading').remove();\nstate='title';")
+src=src.replace('</body>','<script type="text/plain" id="trystSrc">'+open(D+'/vendor/trystero-torrent.min.js',encoding='utf8').read()+'</script></body>',1)
 open(D+'/index.html','w',encoding='utf8').write(src)
 
 # test copy

@@ -40,7 +40,7 @@ const roomName=c=>'sd-'+c.toLowerCase();
 async function netOpen(){
   audio();sheet('#netSheet');netReset();
   const ns=await netNs();
-  if(!ns){netSt('Online play works when this game is opened from claude.ai by people you shared it with. Open it from your invite link and try again.');$('#netHost').disabled=true;$('#netJoin').disabled=true;return;}
+  if(!ns){netSt('Online play could not start. Check your internet connection and reload the page.');$('#netHost').disabled=true;$('#netJoin').disabled=true;return;}
   netSt('Host a game and give the code to up to 3 friends, or type a code to join.');
 }
 function netReset(){
