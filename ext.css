@@ -400,19 +400,18 @@ body.split #fpDot{left:25%}
 #spStart:active{transform:translateY(4px) scale(.97)!important}
 #spHint{position:absolute;bottom:4%;font:500 15px Rajdhani,sans-serif;opacity:.55;letter-spacing:.15em}
 #chBtn{position:fixed;left:10px;bottom:46%;z-index:25;display:none;width:44px;height:44px;border-radius:50%;border:1px solid #fff5;background:#0a1020cc;font-size:22px;padding:0;min-width:0;cursor:pointer}
-body.online #chBtn{display:block}#chBtn.new{animation:chNew .8s infinite;border-color:#ffd84a}
+body.chatOn #chBtn{display:block}#chBtn.new{animation:chNew .8s infinite;border-color:#ffd84a}
 @keyframes chNew{50%{box-shadow:0 0 14px #ffd84a}}
 #chFeed{position:fixed;left:62px;bottom:46%;z-index:24;display:none;flex-direction:column;gap:4px;max-width:46vw;pointer-events:none}
-body.online #chFeed{display:flex}#chFeed div{background:#0009;padding:4px 10px;border-radius:10px;font:600 15px Rajdhani,sans-serif;color:#fff;animation:chIn .25s}
+body.chatOn #chFeed{display:flex}#chFeed div{background:#0009;padding:4px 10px;border-radius:10px;font:600 15px Rajdhani,sans-serif;color:#fff;animation:chIn .25s}
 #chFeed b,#chLog b{color:#ffd84a}#chLog .me b{color:#7fe8ff}
 @keyframes chIn{from{opacity:0;transform:translateX(-10px)}}
 #chPanel{position:fixed;left:10px;top:calc(54% + 6px);max-height:calc(46% - 16px);z-index:30;width:min(340px,86vw);display:none;flex-direction:column;gap:8px;padding:10px;border-radius:16px;background:#0b1224ee;border:1px solid #ffffff33;backdrop-filter:blur(6px)}
-#chPanel.on{display:flex}body:not(.online) #chPanel{display:none!important}
+#chPanel.on{display:flex}body:not(.chatOn) #chPanel{display:none!important}
 #chLog{flex:1 1 60px;min-height:50px;overflow-y:auto;font:500 15px Rajdhani,sans-serif;color:#e8eeff;display:flex;flex-direction:column;gap:3px}
 #chQ{display:flex;flex-wrap:wrap;gap:5px}#chQ button{padding:4px 9px;border-radius:12px;border:1px solid #fff4;background:#ffffff14;color:#fff;font:600 14px Rajdhani,sans-serif;min-width:0;min-height:0;cursor:pointer}
 #chRow{display:flex;gap:6px}#chIn{flex:1;min-width:0;padding:7px 10px;border-radius:10px;border:1px solid #fff4;background:#00000066;color:#fff;font:600 16px Rajdhani,sans-serif}
 #chSend{padding:6px 14px;border-radius:10px;border:0;background:#ffb42e;color:#1b1000;font:700 16px Rajdhani,sans-serif;min-width:0;cursor:pointer}
-body.pets #chBtn,body.pets #chFeed,body.pets #chPanel{display:none!important}
 
 /* ---- cool saves screen ---- */
 #slotSheet{background:radial-gradient(ellipse at 50% 20%,#1f2f6a 0%,#0b1230 50%,#04030a 100%)!important;overflow:hidden auto}
@@ -459,7 +458,6 @@ body.pets #chBtn,body.pets #chFeed,body.pets #chPanel{display:none!important}
 #hnBtns{position:fixed;right:14px;bottom:30%;z-index:20;display:none;flex-direction:column;gap:10px}
 #hnBtns button{min-width:92px;padding:12px 14px;border-radius:18px;border:2px solid #fff8;background:linear-gradient(180deg,#8a4aff,#4a1aa0);color:#fff;font:800 20px Teko,Rajdhani,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 16px #8a4aff99}
 #hnBlind{position:fixed;inset:0;z-index:15;background:#000;display:none;pointer-events:none}
-body.pets.hsOn #chBtn{display:block!important}body.pets.hsOn #chFeed{display:flex!important}body.pets.hsOn #chPanel.on{display:flex!important}
 body.photo #hud,body.photo #trainBar,body.photo #gemChip,body.photo #hint,body.photo #combo,body.photo #pauseBtn,body.photo #fpBtn,body.photo #hnBtns,body.photo #chBtn,body.photo #chFeed,body.photo #chaosChip,body.photo #hnChip,body.photo #lobAct,body.photo #minimap,body.photo .tbtn,body.photo #touch,body.photo #emoBar{display:none!important}
 #phUI{display:none;position:fixed;inset:0;z-index:50;pointer-events:none}
 #phBar{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:min(640px,96vw);padding:8px 10px;border-radius:16px;background:rgba(10,14,28,.88);border:1px solid #ffffff33;display:flex;flex-direction:column;gap:5px;max-height:52vh;overflow-y:auto}

@@ -125,7 +125,7 @@ let tipI=(Math.random()*TIPS.length)|0;$('#tipLine').textContent='💡 '+TIPS[ti
 let lastWaveQ=0,okLast=0;
 const x12=EXT.tick;EXT.tick=(dt,T)=>{x12(dt,T);
   const play=state==='play'&&!paused;
-  document.body.classList.toggle('online',!!(NET.on&&!NET.pk));
+  document.body.classList.toggle('online',!!(NET.on&&!NET.pk));document.body.classList.toggle('chatOn',!!NET.on);
   slamTick(dt);padsTick(dt,T);
   if(MODE==='time'&&play&&!cine){TA.t-=dt;$('#taHud').textContent=EXT.waveLabel();$('#taHud').classList.toggle('low',TA.t<20);
     if(TA.t<=0){TA.t=0;if(score>=2000)ach('time');recordBest();save();victory('TIME UP · SCORE '+score.toLocaleString());}}
