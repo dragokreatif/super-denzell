@@ -65,7 +65,7 @@ const CHQ=['GG!','Nice one!','Help me!','Heal please','Follow me','Watch out!','
   $('#chSend').onclick=()=>{send(inp.value);inp.value='';inp.focus();};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send(inp.value);inp.value='';}else if(e.key==='Escape'){toggle(false);}});
   $('#chQ').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent);});
-  addEventListener('keydown',e=>{if(!NET.on||!document.body.classList.contains('online'))return;const tag=(document.activeElement&&document.activeElement.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA')return;if(e.key==='Enter'&&state==='play'){e.preventDefault();toggle(true);}},true);
+  addEventListener('keydown',e=>{if(!NET.on||!document.body.classList.contains('chatOn'))return;const tag=(document.activeElement&&document.activeElement.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA')return;if(e.key==='Enter'&&state==='play'){e.preventDefault();toggle(true);}},true);
   Object.assign(NETH,{ch:(d,m)=>{const t=String(d.m||'').slice(0,60);if(!t)return;add(String(d.n||'Friend').slice(0,14),t,false);try{tone('sine',900,1100,.05,.04);}catch(e){}}});
   window._CHAT={send,toggle,add};
 })();
