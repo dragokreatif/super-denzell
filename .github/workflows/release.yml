@@ -1,0 +1,62 @@
+name: Release on merge
+
+# Every pull request merged into main creates a new GitHub release.
+# Version bump: patch by default. Add the label "minor" or "major" to the PR to bump that part instead.
+# Add the label "skip-release" to a PR to skip creating a release.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.event.pull_request.merged == true && !contains(github.event.pull_request.labels.*.name, 'skip-release')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - name: Work out the next version
+        id: ver
+        env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          last=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1)
+          last=${last:-v1.0.0}
+          IFS=. read -r major minor patch <<< "${last#v}"
+          if echo "$LABELS" | grep -q '"major"'; then
+            major=$((major+1)); minor=0; patch=0
+          elif echo "$LABELS" | grep -q '"minor"'; then
+            minor=$((minor+1)); patch=0
+          else
+            patch=$((patch+1))
+          fi
+          echo "previous=$last" >> "$GITHUB_OUTPUT"
+          echo "version=v$major.$minor.$patch" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          PREVIOUS: ${{ steps.ver.outputs.previous }}
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          gh release create "$VERSION" index.html \
+            --target "$SHA" \
+            --title "Super Denzell $VERSION" \
+            --generate-notes \
+            --notes-start-tag "$PREVIOUS" 2>/dev/null \
+          || gh release create "$VERSION" index.html \
+            --target "$SHA" \
+            --title "Super Denzell $VERSION" \
+            --generate-notes
