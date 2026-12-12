@@ -53,20 +53,20 @@ const CHQ=['GG!','Nice one!','Help me!','Heal please','Follow me','Watch out!','
   document.body.insertAdjacentHTML('beforeend','<button id="chBtn">💬</button><div id="chFeed"></div><div id="chPanel"><div id="chLog"></div><div id="chQ">'+CHQ.map(q=>'<button>'+q.replace(/</g,'&lt;')+'</button>').join('')+'</div><div id="chRow"><input id="chIn" maxlength="60" placeholder="Type a message…" autocomplete="off"><button id="chSend">Send</button></div></div>');
   const panel=$('#chPanel'),inp=$('#chIn'),feed=$('#chFeed');
   ['pointerdown','touchstart','mousedown','keydown','keyup','keypress'].forEach(ev=>{panel.addEventListener(ev,e=>e.stopPropagation());$('#chBtn').addEventListener(ev,e=>e.stopPropagation());});
-  function myName(){return(NETC.names&&NETC.room&&NETC.names[myPeer()])||'You';}
+  function myName(){return myNick()||(NETC.names&&NETC.room&&NETC.names[myPeer()])||'You';}
   function add(who,txt,me){CHAT.log.push([who,txt,me]);if(CHAT.log.length>40)CHAT.log.shift();
     const lg=$('#chLog'),r=document.createElement('div');if(me)r.className='me';const b=document.createElement('b');b.textContent=who+': ';const s=document.createElement('span');s.textContent=txt;r.append(b,s);lg.appendChild(r);while(lg.children.length>40)lg.removeChild(lg.firstChild);lg.scrollTop=1e9;
     if(!CHAT.open||true){const f=document.createElement('div');const b2=document.createElement('b');b2.textContent=who+': ';const s2=document.createElement('span');s2.textContent=txt;f.append(b2,s2);feed.appendChild(f);while(feed.children.length>5)feed.removeChild(feed.firstChild);setTimeout(()=>f.remove(),CHAT.open?9000:7000);}
     if(!me&&!CHAT.open){$('#chBtn').classList.add('new');}}
   function send(txt){txt=String(txt||'').trim().slice(0,60);if(!txt||!NET.on)return;const now=Date.now();if(now-CHAT.last<700)return;CHAT.last=now;
-    add('You',txt,true);NET.send('ch',{m:txt,n:myName()});try{tone('sine',700,900,.06,.05);}catch(e){}}
+    add(myName(),txt,true);NET.send('ch',{m:txt,n:myName()});try{tone('sine',700,900,.06,.05);}catch(e){}}
   function toggle(v){CHAT.open=v===undefined?!CHAT.open:v;panel.classList.toggle('on',CHAT.open);$('#chBtn').classList.remove('new');if(CHAT.open){setTimeout(()=>inp.focus(),30);}else inp.blur();}
   $('#chBtn').onclick=()=>toggle();
   $('#chSend').onclick=()=>{send(inp.value);inp.value='';inp.focus();};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send(inp.value);inp.value='';}else if(e.key==='Escape'){toggle(false);}});
   $('#chQ').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent);});
   addEventListener('keydown',e=>{if(!NET.on||!document.body.classList.contains('chatOn'))return;const tag=(document.activeElement&&document.activeElement.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA')return;if(e.key==='Enter'&&state==='play'){e.preventDefault();toggle(true);}},true);
-  Object.assign(NETH,{ch:(d,m)=>{const t=String(d.m||'').slice(0,60);if(!t)return;add(String(d.n||'Friend').slice(0,14),t,false);try{tone('sine',900,1100,.05,.04);}catch(e){}}});
+  Object.assign(NETH,{ch:(d,m)=>{const t=String(d.m||'').slice(0,60);if(!t)return;add(cleanNick(d.n)||peerNick(m&&m.peer)||'Friend',t,false);try{tone('sine',900,1100,.05,.04);}catch(e){}}});
   window._CHAT={send,toggle,add};
 })();
 
