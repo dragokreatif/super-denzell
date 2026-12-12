@@ -30,6 +30,7 @@ A single-file 3D anime fighter built with Three.js. Play as Denzell, Adel, Anakk
 | Time Attack | 3 minutes on the clock, every kill adds 2 seconds |
 | Hardcore | Enemies hit twice as hard, no healing between waves, no Last Stand |
 | Swarm | Huge waves of weak enemies. Use Ground Slam and area moves |
+| Daily Challenge | Same waves and one rule twist for everyone each day (UTC). Tracks today's best score and a day streak |
 | Training | A dummy, unlimited ki, any form. Shows your damage per second |
 | Pet Park | No enemies. Feed, pat and play ball with the animals |
 | Co-op | Two players on one keyboard |
