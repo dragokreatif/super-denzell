@@ -693,6 +693,7 @@ body.photo #hud,body.photo #trainBar,body.photo #gemChip,body.photo #hint,body.p
   <div style="margin:0 0 10px;display:flex;gap:8px;align-items:center"><label for="netNick" class="note" style="margin:0">Nickname</label><input id="netNick" maxlength="14" placeholder="Your nickname" autocomplete="off" style="flex:1;min-width:0"></div>
   <div style="margin:0 0 10px"><button id="netPK" style="min-width:0;width:100%">Game: Fight</button></div>
   <div class="netrow"><button class="main" id="netHost" style="min-width:0">Host a game</button><input id="netIn" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button id="netJoin">Join</button></div>
+  <div style="margin-top:10px"><button id="netTest" style="min-width:0;width:100%">Test my connection</button><div id="netTestOut" class="note" style="text-align:left;margin:8px 0 0;white-space:pre-line"></div></div>
   <div style="display:flex;gap:10px;margin-top:12px"><button class="main" id="netGo" style="min-width:0;display:none">Start</button><button id="netBack">Back</button></div></div>
 <div class="sheet" id="modeSheet"><h2>Choose a mode</h2><div class="modes" id="modeList"></div><div id="stageRow"><div class="lbl">Stage</div><div class="chips" id="stageChips"></div></div><div id="modeBest" class="note" style="text-align:left"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="main" id="modeGo" style="min-width:0">Start</button><button id="modeBack">Back</button></div></div>
@@ -7029,6 +7030,47 @@ netNs=async function(){
   if(!NETC.ns&&p2pLoad())NETC.ns={join:async name=>p2pJoin(name),p2p:true};
   return NETC.ns;};
 if(window.__TEST)Object.assign(window._LOB,{p2pJoin,p2pLoad});
+
+/* EXT39: "Test my connection" on the Play online sheet.
+   Checks the matchmaking servers and whether your network allows direct peer-to-peer connections (NAT type). */
+(function(){
+  const btn=$('#netTest'),out=$('#netTestOut');if(!btn||!out)return;
+  const STUNS=['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478'];
+  function gather(url){return new Promise(res=>{
+    let pc,done=false;const found=[];
+    const fin=()=>{if(done)return;done=true;try{pc.close();}catch(e){}res(found);};
+    try{pc=new RTCPeerConnection({iceServers:[{urls:url}]});}catch(e){res(found);return;}
+    pc.createDataChannel('t');
+    pc.onicecandidate=e=>{if(!e.candidate){fin();return;}const c=e.candidate.candidate;if(/ typ srflx/.test(c)){const p=c.split(' ');found.push(p[4]+':'+p[5]);}};
+    pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(fin);
+    setTimeout(fin,5000);});}
+  function trackerUp(url){return new Promise(res=>{
+    let ws,done=false;const fin=v=>{if(done)return;done=true;try{ws.close();}catch(e){}res(v);};
+    try{ws=new WebSocket(url);}catch(e){res(false);return;}
+    ws.onopen=()=>fin(true);ws.onerror=()=>fin(false);setTimeout(()=>fin(false),5000);});}
+  async function run(){
+    btn.disabled=true;out.textContent='Testing your connection...';
+    let trackers=[],a=[],b=[];
+    try{
+      const list=(typeof P2P_TRACKERS!=='undefined')?P2P_TRACKERS:[];
+      const r=await Promise.all([Promise.all(list.map(trackerUp)),gather(STUNS[0]),gather(STUNS[1])]);
+      trackers=r[0];a=r[1];b=r[2];
+    }catch(e){}
+    const up=trackers.filter(Boolean).length,total=trackers.length;
+    const ipA=a.map(x=>x.split(':')[0])[0],pa=a.map(x=>x.split(':')[1]),pb=b.map(x=>x.split(':')[1]);
+    let nat,verdict;
+    if(!a.length&&!b.length){nat='blocked';verdict='❌ Your network blocks direct connections (UDP). Try other Wi-Fi or mobile data.';}
+    else if(a.length&&b.length&&pa[0]!==pb[0]&&!a.some(x=>b.includes(x))){nat='strict';verdict='⚠️ Strict network (symmetric NAT). Connecting to players on other networks may fail. Playing on the same Wi-Fi works, or have the other player host.';}
+    else{nat='ok';verdict='✅ Your network allows direct connections.';}
+    let srv=total?(up===total?'✅':up?'⚠️':'❌')+' Matchmaking servers: '+up+' of '+total+' reachable':'';
+    if(total&&!up)srv+='. Check your internet connection.';
+    out.textContent=[verdict,srv].filter(Boolean).join('\n');
+    btn.disabled=false;
+  }
+  btn.onclick=run;
+  $('#netBtn').addEventListener('click',()=>{out.textContent='';});
+  if(window.__TEST)window._NETTEST={run};
+})();
 
 document.body.classList.toggle('touchui',isTouch);
 $('#loading').remove();
