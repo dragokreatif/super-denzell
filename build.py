@@ -170,6 +170,7 @@ extra_html='''
   <label class="sl">Sound effects<input type="range" id="sSfx" min="0" max="1" step=".05"></label>
   <label class="sl">Touch button size<input type="range" id="sTs" min=".7" max="1.5" step=".05"></label>
   <button id="gfxBtn" style="margin:2px 0 8px"></button>
+  <div id="instRow" style="display:none;margin:0 0 8px"><button id="instBtn" style="min-width:0;width:100%">Install the game as an app</button><div id="instNote" class="note" style="text-align:left;margin:6px 0 0"></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button id="editLay">Move touch buttons</button><button id="resetLay">Reset buttons</button><button id="resetAll">Reset all progress</button></div>
   <button id="setBack">Back</button></div>
 '''
@@ -191,7 +192,9 @@ css=open(D+'/ext.css',encoding='utf8').read()
 rep('</style>',css+'\n</style>')
 
 # ---- JS ----
-js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39))
+head_tags='<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1020"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Denzell">'
+src=src.replace('</head>',head_tags+'</head>',1)
+js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40))
 js+="document.body.classList.toggle('touchui',isTouch);\n"
 rep("$('#loading').remove();\nstate='title';",js+"$('#loading').remove();\nstate='title';")
 src=src.replace('</body>','<script type="text/plain" id="trystSrc">'+open(D+'/vendor/trystero-torrent.min.js',encoding='utf8').read()+'</script></body>',1)

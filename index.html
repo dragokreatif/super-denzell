@@ -596,7 +596,7 @@ body.photo #hud,body.photo #trainBar,body.photo #gemChip,body.photo #hint,body.p
 #netNick:focus{outline:2px solid var(--fc)}
 
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1020"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Denzell"></head>
 <body>
 <canvas id="c"></canvas>
 
@@ -704,6 +704,7 @@ body.photo #hud,body.photo #trainBar,body.photo #gemChip,body.photo #hint,body.p
   <label class="sl">Sound effects<input type="range" id="sSfx" min="0" max="1" step=".05"></label>
   <label class="sl">Touch button size<input type="range" id="sTs" min=".7" max="1.5" step=".05"></label>
   <button id="gfxBtn" style="margin:2px 0 8px"></button>
+  <div id="instRow" style="display:none;margin:0 0 8px"><button id="instBtn" style="min-width:0;width:100%">Install the game as an app</button><div id="instNote" class="note" style="text-align:left;margin:6px 0 0"></div></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0"><button id="editLay">Move touch buttons</button><button id="resetLay">Reset buttons</button><button id="resetAll">Reset all progress</button></div>
   <button id="setBack">Back</button></div>
 <div id="loading">LOADING</div>
@@ -7069,6 +7070,22 @@ if(window.__TEST)Object.assign(window._LOB,{p2pJoin,p2pLoad});
   btn.onclick=run;
   $('#netBtn').addEventListener('click',()=>{out.textContent='';});
   if(window.__TEST)window._NETTEST={run};
+})();
+
+/* EXT40: install as an app (PWA) + offline cache. Needs https or localhost; does nothing from file:// */
+(function(){
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+  const row=$('#instRow'),btn=$('#instBtn'),note=$('#instNote');if(!row)return;
+  const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+  if(standalone)return;
+  let dp=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;row.style.display='block';note.textContent='';});
+  addEventListener('appinstalled',()=>{dp=null;row.style.display='none';});
+  btn.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice;}catch(e){}dp=null;row.style.display='none';};
+  // iPhone / iPad Safari has no install prompt: show the manual steps
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&/^https:$/.test(location.protocol)){row.style.display='block';btn.style.display='none';note.textContent='To install: tap the Share button in Safari, then "Add to Home Screen".';}
 })();
 
 document.body.classList.toggle('touchui',isTouch);
