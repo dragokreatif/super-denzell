@@ -88,7 +88,9 @@ async function netJoin(){
   if(code.length!==4){netSt('Type the 4 letter code from the host.');return;}
   NETC.code=code;NETC.role='guest';$('#netHost').disabled=true;$('#netJoin').disabled=true;netSt('Joining...');
   try{const room=await ns.join(roomName(code));netWire(room);await netJoinPresence('g');$('#netCode').textContent=code;
-    setTimeout(()=>{if(NETC.role==='guest'&&!NET.on&&!hostPeerObj())netSt('No host found with that code yet. Check the code, or wait a moment.');},4000);}
+    if(ns.p2p)netSt('Looking for the host... this can take up to 30 seconds on a different network.');
+    setTimeout(()=>{if(NETC.role==='guest'&&!NET.on&&!hostPeerObj())netSt(ns.p2p?'Still looking for the host. Check the code and that the host has pressed Host a game. Different networks can take a while.':'No host found with that code yet. Check the code, or wait a moment.');},ns.p2p?30000:4000);
+    if(ns.p2p)setTimeout(()=>{if(NETC.role==='guest'&&!NET.on&&!hostPeerObj())netSt('Could not connect to the host. Your networks may block direct connections (strict Wi-Fi, some mobile data). Try the other player as host, or the same Wi-Fi.');},60000);}
   catch(e){netSt('Could not join. Try again.');$('#netHost').disabled=false;$('#netJoin').disabled=false;NETC.role='';}
 }
 function netStartHost(){
