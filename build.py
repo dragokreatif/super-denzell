@@ -156,6 +156,7 @@ extra_html='''
 <div id="editBar"><span>Drag the buttons where you like</span><button id="editDone" class="main" style="min-width:0">Done</button></div>
 <div class="sheet" id="wardSheet"><h2>Wardrobe</h2><div id="wardList"></div><div style="display:flex;gap:10px;margin-top:12px"><button id="wardRand" style="min-width:0">Surprise me</button><button id="wardReset" style="min-width:0">Reset</button><button class="main" id="wardClose" style="min-width:0">Done</button></div></div>
 <div class="sheet" id="netSheet"><h2>Play online</h2><div id="netStatus" class="note" style="text-align:left;margin:0 0 10px"></div><div id="netCode" class="netcode"></div><div id="netList" class="note" style="text-align:center;margin:0 0 10px"></div>
+  <div style="margin:0 0 10px;display:flex;gap:8px;align-items:center"><label for="netNick" class="note" style="margin:0">Nickname</label><input id="netNick" maxlength="14" placeholder="Your nickname" autocomplete="off" style="flex:1;min-width:0"></div>
   <div style="margin:0 0 10px"><button id="netPK" style="min-width:0;width:100%">Game: Fight</button></div>
   <div class="netrow"><button class="main" id="netHost" style="min-width:0">Host a game</button><input id="netIn" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button id="netJoin">Join</button></div>
   <div style="display:flex;gap:10px;margin-top:12px"><button class="main" id="netGo" style="min-width:0;display:none">Start</button><button id="netBack">Back</button></div></div>

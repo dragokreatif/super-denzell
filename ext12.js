@@ -112,7 +112,7 @@ for(const r of RINGS)ringPlace(r);
 const EMJ=['👍','😂','⚡','❤️','😮','👏'];
 document.body.insertAdjacentHTML('beforeend','<div id="emoBar">'+EMJ.map((e,i)=>`<button data-i="${i}">${e}</button>`).join('')+'</div><div id="emoShow"></div>');
 function emoShow(who,i){const el=$('#emoShow');el.textContent=who+': '+EMJ[i];el.classList.remove('go');void el.offsetWidth;el.classList.add('go');}
-$('#emoBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!NET.on)return;const i=+b.dataset.i;emoShow('You',i);NET.send('em',{i,n:(NETC.names&&NETC.names[NETC.room&&myPeer()])||''});qAdd('emotes');if(txAdd('emo')>=5)ach('emote');});
+$('#emoBar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!NET.on)return;const i=+b.dataset.i;emoShow(myNick()||'You',i);NET.send('em',{i,n:myNick()||(NETC.names&&NETC.names[NETC.room&&myPeer()])||''});qAdd('emotes');if(txAdd('emo')>=5)ach('emote');});
 ['touchstart','pointerdown','mousedown'].forEach(ev=>$('#emoBar').addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 Object.assign(NETH,{em:(d,m)=>{const i=d.i|0;if(i<0||i>=EMJ.length)return;emoShow((d.n||'Friend').toString().slice(0,14),i);}});
 

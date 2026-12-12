@@ -12,7 +12,10 @@ function guestPeers(){ // lobby: everyone else who joined as a guest, in join or
   return NETC.room.peers().filter(p=>!p.sameTab&&p.presence&&p.presence.r==='g').sort((a,b)=>((a.presence.jt||0)-(b.presence.jt||0))||(a.peer<b.peer?-1:1));
 }
 function hostPeerObj(){return NETC.room?NETC.room.peers().find(p=>!p.sameTab&&p.presence&&p.presence.r==='h')||null:null;}
-const nameOf=(peer,idx)=>(NETC.names[peer]||('Player '+(idx+1))).slice(0,16);
+const cleanNick=t=>String(t||'').replace(/[<>&\u0000-\u001f]/g,'').trim().slice(0,14);
+const myNick=()=>cleanNick(S.nick);
+const peerNick=peer=>{try{const p=NETC.room&&NETC.room.peers().find(x=>x.peer===peer&&!x.sameTab);return p&&p.presence?cleanNick(p.presence.nm):'';}catch(e){return'';}};
+const nameOf=(peer,idx)=>(peerNick(peer)||NETC.names[peer]||('Player '+(idx+1))).slice(0,16);
 async function netNames(){
   const u=await netUser();if(!u||!NETC.room)return;
   const ps=NETC.room.peers().filter(p=>!p.sameTab);const ids=[...new Set(ps.map(pid).filter(Boolean))];let prof={};
@@ -23,7 +26,7 @@ async function netNames(){
 NET.send=(t,d)=>{if(!NETC.room||!NET.on)return;NETC.room.emit('g',{t,d:d||{}}).catch(()=>{});};
 function netLeaveRoom(){
   NETC.unsubs.forEach(f=>{try{f()}catch(e){}});NETC.unsubs=[];
-  if(NETC.room){try{NETC.room.presence({r:null,p:null,e:null,s:null,f:null,hp:null,k:null,w:null,v:null,ig:null,c:null,jt:null,u:null,o:null});}catch(e){}try{NETC.room.leave();}catch(e){}}
+  if(NETC.room){try{NETC.room.presence({r:null,p:null,e:null,s:null,f:null,hp:null,k:null,w:null,v:null,ig:null,c:null,jt:null,u:null,o:null,nm:null});}catch(e){}try{NETC.room.leave();}catch(e){}}
   NETC.room=null;NETC.role='';NETC.code='';
 }
 function clearGhosts(){NETC.ghosts.forEach(g=>{scene.remove(g.g);});NETC.ghosts.clear();for(let i=enemies.length-1;i>=0;i--)if(enemies[i].ghost)enemies.splice(i,1);}
@@ -71,7 +74,7 @@ function netLobbyPeers(){
 const netStText=()=>$('#netStatus').textContent;
 async function netJoinPresence(role){
   const u=await netUser();let id=null;try{id=u?await u.id():null;}catch(e){}
-  const o={r:role,jt:Date.now()};if(id)o.u=id;NETC.room.presence(o).catch(()=>{});
+  const o={r:role,jt:Date.now()};if(id)o.u=id;if(myNick())o.nm=myNick();NETC.room.presence(o).catch(()=>{});
 }
 async function netHost(){
   const ns=await netNs();if(!ns)return;NETC.code=roomCode();NETC.role='host';
@@ -255,3 +258,9 @@ NET.tick=(dt,T)=>{
   }else{NETC.hitT+=dt;if(NETC.hitT>=.12){NETC.hitT=0;flushHits();}}
 };
 if(window.__TEST)window._N={NET,NETC,NETH};
+
+/* nickname: saved with the game, shown to other players in labels and chat */
+{const ni=$('#netNick');if(ni){ni.value=S.nick||'';$('#netBtn').addEventListener('click',()=>{ni.value=S.nick||'';});
+  ['keydown','keyup','keypress'].forEach(ev=>ni.addEventListener(ev,e=>e.stopPropagation()));
+  ni.addEventListener('input',()=>{const v=cleanNick(ni.value);S.nick=v;try{save();}catch(e){}
+    if(NETC.room){try{NETC.room.presence({nm:v||null}).catch(()=>{});}catch(e){}}if(window._CHAT)_CHAT.refreshName&&_CHAT.refreshName();});}}
