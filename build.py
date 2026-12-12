@@ -159,6 +159,7 @@ extra_html='''
   <div style="margin:0 0 10px;display:flex;gap:8px;align-items:center"><label for="netNick" class="note" style="margin:0">Nickname</label><input id="netNick" maxlength="14" placeholder="Your nickname" autocomplete="off" style="flex:1;min-width:0"></div>
   <div style="margin:0 0 10px"><button id="netPK" style="min-width:0;width:100%">Game: Fight</button></div>
   <div class="netrow"><button class="main" id="netHost" style="min-width:0">Host a game</button><input id="netIn" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button id="netJoin">Join</button></div>
+  <div style="margin-top:10px"><button id="netTest" style="min-width:0;width:100%">Test my connection</button><div id="netTestOut" class="note" style="text-align:left;margin:8px 0 0;white-space:pre-line"></div></div>
   <div style="display:flex;gap:10px;margin-top:12px"><button class="main" id="netGo" style="min-width:0;display:none">Start</button><button id="netBack">Back</button></div></div>
 <div class="sheet" id="modeSheet"><h2>Choose a mode</h2><div class="modes" id="modeList"></div><div id="stageRow"><div class="lbl">Stage</div><div class="chips" id="stageChips"></div></div><div id="modeBest" class="note" style="text-align:left"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="main" id="modeGo" style="min-width:0">Start</button><button id="modeBack">Back</button></div></div>
@@ -190,7 +191,7 @@ css=open(D+'/ext.css',encoding='utf8').read()
 rep('</style>',css+'\n</style>')
 
 # ---- JS ----
-js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38))
+js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39))
 js+="document.body.classList.toggle('touchui',isTouch);\n"
 rep("$('#loading').remove();\nstate='title';",js+"$('#loading').remove();\nstate='title';")
 src=src.replace('</body>','<script type="text/plain" id="trystSrc">'+open(D+'/vendor/trystero-torrent.min.js',encoding='utf8').read()+'</script></body>',1)
