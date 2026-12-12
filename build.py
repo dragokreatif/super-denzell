@@ -194,7 +194,7 @@ rep('</style>',css+'\n</style>')
 # ---- JS ----
 head_tags='<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1020"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Super Denzell">'
 src=src.replace('</head>',head_tags+'</head>',1)
-js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40))
+js=''.join(open(D+f'/ext{i}.js',encoding='utf8').read()+'\n' for i in (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41))
 js+="document.body.classList.toggle('touchui',isTouch);\n"
 rep("$('#loading').remove();\nstate='title';",js+"$('#loading').remove();\nstate='title';")
 src=src.replace('</body>','<script type="text/plain" id="trystSrc">'+open(D+'/vendor/trystero-torrent.min.js',encoding='utf8').read()+'</script></body>',1)

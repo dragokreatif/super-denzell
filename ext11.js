@@ -39,7 +39,7 @@ XF.lastStand=()=>{if(state!=='play'||MODE==='train'||MODE==='pets'||hero.form<1|
 const DIFFS={easy:{n:'Easy',dmg:.5,hp:.6,rage:1.7,win:1.9,ls:2,heal:4},normal:{n:'Normal',dmg:1,hp:1,rage:1,win:1,ls:1,heal:0},hard:{n:'Hard',dmg:1.4,hp:1.3,rage:.8,win:.8,ls:1,heal:0}};
 const DHC={n:'Hardcore',dmg:2,hp:1.3,rage:.9,win:.8,ls:0,heal:0};
 const DSW={n:'Swarm',dmg:1,hp:.55,rage:1.3,win:1,ls:1,heal:0};
-const DF=()=>MODE==='hard'?DHC:MODE==='swarm'?DSW:(DIFFS[S.diff]||DIFFS.normal);
+const DF=()=>MODE==='hard'?DHC:MODE==='swarm'?DSW:MODE==='daily'&&typeof dailyDF==='function'?dailyDF():(DIFFS[S.diff]||DIFFS.normal);
 const BEAT=.6,WIN=.15;
 XF.tPress=()=>{if(!xfOn()||['transform','down','beam','beamWind','spirit'].includes(P.act)||cine)return;
   if(hero.form>=FORMS.length-1){toast('Final form reached','There is nothing above True Super Denzell');return;}

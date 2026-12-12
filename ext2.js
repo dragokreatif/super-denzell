@@ -105,7 +105,7 @@ function spawnWave(){
     if(lw===1){banner=STG[ch].name.toUpperCase();sub='CHAPTER '+(ch+1);}else if(lw===5){banner='WARDEN WAVE';sub=STG[ch].boss.toUpperCase();}else{banner='WAVE '+lw;}}
   else if(MODE==='swarm'){const n=Math.min(24,8+wave*2);for(let i=0;i<n;i++)list.push(Math.random()<.55?'rusher':'shooter');banner='SWARM '+wave;sub='THEY KEEP COMING';}
   else{const n=Math.min(10,2+wave);if(wave%5===0)list.push('boss');for(let i=0;i<n-(wave%5===0?2:0);i++)list.push(wave>=3&&Math.random()<.4?'rusher':'shooter');
-    if(wave>1&&(wave-1)%5===0&&(MODE==='survival'||MODE==='online')){si=((wave-1)/5|0)%4;}
+    if(wave>1&&(wave-1)%5===0&&(MODE==='survival'||MODE==='online'||MODE==='daily')){si=((wave-1)/5|0)%4;}
     banner=wave%5===0?'WARDEN WAVE':'WAVE '+wave;sub=wave%5===0?'A GIANT APPROACHES':'INCOMING';}
   if(si!==curStage)applyStage(si);
   list.forEach(tp=>{const e=addEnemy(tp);if(tp==='boss')setBoss(e,si,bossMul);});
@@ -118,7 +118,7 @@ function waveClear(){
   S.pts+=1;
   if(MODE==='online')NET.send('wc',{});
   if(MODE==='story'||MODE==='coop'||MODE==='online'){P.hp=Math.min(100,P.hp+20);if(EXT.p2on){P2.hp=Math.min(100,P2.hp+20);}}
-  else if(MODE==='survival'||MODE==='swarm'||MODE==='time')P.hp=Math.min(100,P.hp+10);
+  else if(MODE==='survival'||MODE==='swarm'||MODE==='time'||MODE==='daily')P.hp=Math.min(100,P.hp+10);
   else if(MODE==='rush'){P.hp=Math.min(100,P.hp+35);P.ki=Math.min(100,P.ki+30);}
   if(DF().n==='Easy')ach('easy');if(DF().n==='Hard'&&MODE!=='hard'&&txAdd('hw')>=3)ach('hardwave');
   if(R.waveDmg===0){R.cleanWaves++;if(R.cleanWaves>=3)ach('clean3');}R.waveDmg=0;
